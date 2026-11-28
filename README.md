@@ -11,7 +11,9 @@ AI agents for procurement on one shared spend base: a working prototype on ficti
 | `deploy/onprem-kit/` | Kit for PMI's own servers: demo site with local fonts, NGINX and IIS settings, a container, and the Teams app builder (see its README) |
 | `decks/user-guide/` | User guide deck, 21 slides: slide HTML with speaker notes, and the screenshots |
 | `decks/proposal/` | Deployment proposal deck, 23 slides |
+| `decks/*.pdf`, `decks/user-guide/*.pdf` | The user guide and the deployment proposal as PDF |
 | `report/` | The report *Source-to-Pay Cockpit: AI in PMI Procurement*, as PDF and Word |
+| `demo/` | The demo film as MP4, with voice and music (about 100 MB) |
 | `video/` | Demo film narration (transcript and subtitles) and the film's scene source |
 | `earlier-prototypes/` | Two early explorations: an Angular source-to-pay navigator and a React prototype |
 
@@ -36,7 +38,7 @@ These claude.ai links open only for people the owner has shared them with.
 
 ## Not in this repository
 
-- The demo video MP4 (about 100 MB) and the narration audio, which are too large for git. Attach the MP4 to a GitHub release to keep it with the code.
+- The narration audio and earlier cuts of the film.
 - Build output and `node_modules`. Run `npm install` in a prototype folder to restore them.
 
 ## Notes
