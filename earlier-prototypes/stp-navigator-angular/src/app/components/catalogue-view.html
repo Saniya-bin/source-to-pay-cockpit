@@ -1,0 +1,49 @@
+<div class="controls">
+  <label class="search">
+    <app-icon name="search" [size]="16" />
+    <input type="search" placeholder="Search platforms, agents, partners..." aria-label="Search the landscape"
+           [value]="search()" (input)="onSearch($event)" />
+  </label>
+  <div class="chips" role="group" aria-label="Filter by type">
+    <button type="button" class="chip" [class.on]="kind() === 'any'" [attr.aria-pressed]="kind() === 'any'" (click)="kind.set('any')">All types</button>
+    @for (k of kinds; track k.id) {
+      <button type="button" class="chip" [class.on]="kind() === k.id" [attr.aria-pressed]="kind() === k.id" (click)="kind.set(k.id)">{{ k.label }}</button>
+    }
+  </div>
+</div>
+
+<div class="chips stages" role="group" aria-label="Filter by stage">
+  <button type="button" class="chip" [class.on]="stage() === 'all-stages'" [attr.aria-pressed]="stage() === 'all-stages'" (click)="stage.set('all-stages')">All stages</button>
+  @for (s of stages; track s.id) {
+    <button type="button" class="chip" [class.on]="stage() === s.id" [attr.aria-pressed]="stage() === s.id" (click)="stage.set(s.id)">{{ s.title }}</button>
+  }
+</div>
+
+<p class="count" aria-live="polite">{{ results().length }} of {{ total }} elements</p>
+
+<div class="grid">
+  @for (n of results(); track n.id) {
+    <article class="card" [attr.data-tier]="n.tier">
+      <button type="button" class="main" (click)="openNode.emit(n.id)">
+        <span class="top">
+          <span class="stage">{{ stageTitle(n.stage) }}</span>
+          <span class="flags">
+            @if (n.isNew) { <app-icon name="lightbulb" [size]="16" class="m-new" /> }
+            @if (n.aiAgent) { <app-icon name="bot" [size]="16" class="m-ai" /> }
+          </span>
+        </span>
+        <span class="name">{{ n.name }}@if (n.targetYear) { <span class="year">{{ n.targetYear }}</span> }</span>
+        <span class="desc">{{ n.description }}</span>
+        <span class="tier"><span class="swatch"></span>{{ tiers[n.tier].label }}@if (n.financeManaged) { · Finance-managed }</span>
+      </button>
+      <button type="button" class="locate" (click)="showOnLandscape.emit(n)">
+        <app-icon name="network" [size]="14" /> Show on landscape
+      </button>
+    </article>
+  } @empty {
+    <div class="empty">
+      <app-icon name="search" [size]="48" />
+      <p>Nothing in the landscape matches these filters.</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,112 @@
+<ng-template #nodeCard let-n>
+  <button type="button" class="node" [attr.data-tier]="n.tier" [attr.data-state]="state()[n.id]"
+          [class.finance]="n.financeManaged" [attr.aria-label]="label(n)" (click)="openNode.emit(n.id)">
+    <span class="marks">
+      @if (n.isNew) { <app-icon name="lightbulb" [size]="14" class="m-new" /> }
+      @if (n.aiAgent) { <app-icon name="bot" [size]="14" class="m-ai" /> }
+      @if (n.dotted) { <span class="dots" title="DBB"><i></i><i></i><i></i><i></i></span> }
+    </span>
+    <span class="name">{{ n.name }}@if (n.targetYear) { <span class="year">’{{ n.targetYear % 100 }}</span> }</span>
+    <span class="desc">{{ n.description }}</span>
+  </button>
+</ng-template>
+
+<div class="intro">
+  <p class="kicker">Next wave of value</p>
+  <p class="headline">Leading platforms, AI-powered automation and augmented procurement teams across the Source-to-Pay landscape.</p>
+  <div class="stats">
+    <div class="stat"><b>{{ stats.platforms }}</b><span>Platforms</span></div>
+    <div class="stat"><b>{{ stats.agents + 1 }}</b><span>AI agents &amp; teams</span></div>
+    <div class="stat"><b>{{ stats.isNew }}</b><span>New initiatives</span></div>
+  </div>
+</div>
+
+<div class="toolbar" role="group" aria-label="Filter the landscape">
+  @for (t of tiers; track t.id) {
+    <button type="button" class="chip" [attr.data-tier]="t.id" [attr.aria-pressed]="activeTiers().has(t.id)"
+            [class.on]="activeTiers().has(t.id)" (click)="toggleTier(t.id)">
+      <span class="swatch"></span>{{ t.label }}
+    </button>
+  }
+  <span class="sep"></span>
+  <button type="button" class="chip" [class.on]="newOnly()" [attr.aria-pressed]="newOnly()" (click)="newOnly.set(!newOnly())">
+    <app-icon name="lightbulb" [size]="16" class="m-new" /> New only
+  </button>
+  <button type="button" class="chip" [class.on]="aiOnly()" [attr.aria-pressed]="aiOnly()" (click)="aiOnly.set(!aiOnly())">
+    <app-icon name="bot" [size]="16" class="m-ai" /> AI agents only
+  </button>
+  @if (filtersActive()) {
+    <button type="button" class="link" (click)="resetFilters()">Reset</button>
+  }
+  <span class="count" aria-live="polite">{{ matchCount() }} of {{ stats.platforms + stats.agents + 1 }} shown</span>
+</div>
+
+@if (highlight(); as h) {
+  <div class="spot-banner" role="status">
+    <span>Spotlight: <b>{{ h.label }}</b></span>
+    <button type="button" class="link" (click)="clearHighlight.emit()">Clear spotlight</button>
+  </div>
+}
+
+<div class="scroller">
+  <div class="arch">
+    @for (stage of stages; track stage.id) {
+      <section class="stage" [attr.aria-label]="stage.title">
+        <h3 class="stage-head">{{ stage.title }}</h3>
+
+        <div class="platforms" [style.--cols]="stage.columns">
+          @if (stage.id === 'p2p') {
+            <div class="finance-band"><span>Invoice &amp; Payment managed by Finance</span></div>
+          }
+          @for (col of stage.columnsOfNodes; track $index) {
+            <div class="col" [class.after-band]="stage.id === 'p2p'">
+              @for (n of col; track n.id) {
+                <ng-container *ngTemplateOutlet="nodeCard; context: { $implicit: n }" />
+              }
+            </div>
+          }
+        </div>
+
+        <div class="agents">
+          @for (group of stage.agentGroups; track $index) {
+            <div class="agent-group">
+              <app-icon name="arrow-up" [size]="16" class="up" />
+              <div class="agent-box">
+                <span class="marks"><app-icon name="lightbulb" [size]="14" class="m-new" /><app-icon name="bot" [size]="14" class="m-ai" /></span>
+                @for (a of group; track a.id) {
+                  <button type="button" class="agent" [attr.data-state]="state()[a.id]" [attr.aria-label]="label(a)"
+                          (click)="openNode.emit(a.id)">{{ a.name }}</button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <ul class="outcomes">
+          @for (o of stage.outcomes; track o) {
+            <li><app-icon name="check" [size]="14" />{{ o }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    <button type="button" class="enabler" [attr.data-state]="state()[enabler.id]" [attr.aria-label]="label(enabler)"
+            (click)="openNode.emit(enabler.id)">
+      <span class="marks"><app-icon name="lightbulb" [size]="16" class="m-new" /><app-icon name="bot" [size]="16" class="m-ai" /></span>
+      <span class="partner">{{ enabler.partners![0] }}</span>
+      <span class="enabler-text">
+        <span class="name">{{ enabler.name }}</span>
+        <span class="desc">{{ enabler.description }}</span>
+      </span>
+      <span class="partner">{{ enabler.partners![1] }}</span>
+    </button>
+  </div>
+</div>
+
+<div class="legend" aria-label="Legend">
+  <span><app-icon name="lightbulb" [size]="14" class="m-new" /> New</span>
+  <span><app-icon name="bot" [size]="14" class="m-ai" /> AI agents</span>
+  <span><span class="dots"><i></i><i></i><i></i><i></i></span> DBB badge</span>
+  @for (t of tiers; track t.id) { <span class="lg" [attr.data-tier]="t.id"><span class="swatch"></span>{{ t.label }}</span> }
+  <span><span class="finance-swatch"></span> Managed by Finance</span>
+</div>

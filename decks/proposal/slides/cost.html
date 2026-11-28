@@ -1,0 +1,37 @@
+<section id="cost" class="tight">
+<div class="head">
+<p class="eyebrow">PROPOSAL · LIVE AT PMI</p>
+<h2>Cost estimate</h2>
+</div>
+<div class="cost">
+<div class="cost-left">
+<h3>One-time build, phases 1–4</h3>
+<table class="compact">
+<tr><th style="width:34%">Phase</th><th style="width:16%">Team (FTE)</th><th style="width:22%">Person-weeks</th><th style="width:28%">At example rate</th></tr>
+<tr><td>1 · Mobilise</td><td>2.5</td><td>10–15</td><td>$40k–60k</td></tr>
+<tr><td>2 · Foundation</td><td>6.5</td><td>52–65</td><td>$208k–260k</td></tr>
+<tr><td>3 · Read live data</td><td>5.5</td><td>44</td><td>$176k</td></tr>
+<tr><td>4 · Write back</td><td>5.5</td><td>55–66</td><td>$220k–264k</td></tr>
+<tr><td><b>Total</b></td><td></td><td>161–190</td><td>$644k–760k</td></tr>
+</table>
+<p class="small">Example blended rate: $4,000 per person-week, about $800 a day; replace it with internal or supplier rates. Figures in US dollars, as in the cockpit. Azure as a second AI provider adds about 4–6 person-weeks, $16k–24k, not in the totals; so does each extra read-only system, at about 2–4 person-weeks, MES more.</p>
+</div>
+<div class="cost-right card">
+<h3>Running costs per year</h3>
+<ul class="rules">
+<li>Support and change team, 2 FTE: about $368k at the example rate</li>
+<li>Servers, database and backups in PMI’s data centre: [$__], PMI’s internal charge</li>
+<li>Integration platform: [$__], or reuse the company’s</li>
+<li>AI tokens on AWS Bedrock and Azure OpenAI, on PMI’s AWS and Microsoft bills; a shared answer cache and prompt caching keep repeat calls cheap</li>
+<li>Private links for the AI: Direct Connect or VPN to AWS, ExpressRoute or VPN to Azure: [$__]</li>
+<li>Market data feed: [$__]</li>
+<li>Yearly security test and monitoring: [$__]</li>
+</ul>
+</div>
+</div>
+<div class="notyet">
+<p class="tt">NOT INCLUDED</p>
+<p>Licences for Coupa, PMI’s ERP and the other PMI systems already in place, PMI IT’s own time for servers, network and the cloud links, and phase 5 roll-out.</p>
+</div>
+<aside>This is a cost model, not a quote. Effort comes from the roadmap’s indicative durations times a team size per phase. Phase 1: product owner, architect and half a security and privacy lead, 2.5 people. Phase 2: product owner, half an architect, one front-end and two back-end developers, one integration engineer and one security and test engineer, 6.5 people. Phase 3: product owner, one back-end developer, two integration engineers, one tester and half a data analyst, 5.5 people. Phase 4: product owner, one back-end developer, two integration engineers, one security and test engineer and half a change and training lead, 5.5 people. The example rate of 4,000 dollars per person-week is only there to show the scale; the person-weeks are the part to validate. The support team assumes 2 people for 46 working weeks. Every server runs in PMI’s own data centre, so hosting is PMI’s internal charge for servers, database, backups and the private network links to AWS and Azure. AI is billed per token: Claude on PMI’s AWS invoice at Bedrock’s prices, where a regional endpoint that pins traffic to one region costs about 10 percent more than the global one, and GPT models on PMI’s Microsoft invoice at Azure OpenAI prices. Adding Azure as a second provider means a second adapter, prompts tuned for GPT and a re-test of every agent: about 4 to 6 person-weeks, not in the totals. Three measures keep AI cost down: rules run before any AI call, a shared answer cache in the backend reuses answers to repeated inputs such as spend categories, and prompt caching on Bedrock and Azure OpenAI makes the repeated background of each request, such as the guide and price book, much cheaper to resend. The cache lives on PMI’s servers, not on laptops, so no confidential prices are stored on devices. AI cost scales with use: the cockpit already estimates tokens per action at about four characters per token, so a pilot month on live data gives a reliable yearly figure.</aside>
+</section>

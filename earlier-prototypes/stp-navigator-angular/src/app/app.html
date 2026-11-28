@@ -1,0 +1,51 @@
+<div class="glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span></div>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-row">
+      <span class="logo"><app-icon name="activity" /></span>
+      <span class="wordmark">StP Navigator</span>
+    </div>
+    <p class="tagline">Next wave of value</p>
+  </div>
+
+  <nav aria-label="Views">
+    <button type="button" class="nav-btn" [class.active]="activeTab() === 'landscape'"
+            [attr.aria-current]="activeTab() === 'landscape' ? 'page' : null" (click)="activeTab.set('landscape')">
+      <app-icon name="network" /> StP Landscape
+    </button>
+    <button type="button" class="nav-btn" [class.active]="activeTab() === 'catalogue'"
+            [attr.aria-current]="activeTab() === 'catalogue' ? 'page' : null" (click)="activeTab.set('catalogue')">
+      <app-icon name="layers" /> Catalogue
+    </button>
+  </nav>
+
+  <div class="source">
+    <p>Source: StP landscape slide</p>
+    <p>“{{ headline }}”</p>
+  </div>
+</aside>
+
+<main>
+  <header class="topbar">
+    <div>
+      <h1>{{ activeTab() === 'landscape' ? headline : 'Landscape catalogue' }}</h1>
+      <p class="sub">
+        @if (activeTab() === 'landscape') { {{ subhead }} }
+        @else { Every platform, AI agent and enabler in the Source-to-Pay landscape. Search, filter, and open any one for details. }
+      </p>
+    </div>
+  </header>
+
+  <div class="content">
+    @if (activeTab() === 'landscape') {
+      <app-architecture-view [highlight]="highlight()" (openNode)="selectedId.set($event)" (clearHighlight)="highlight.set(null)" />
+    } @else {
+      <app-catalogue-view (openNode)="selectedId.set($event)" (showOnLandscape)="spotlight($event)" />
+    }
+  </div>
+</main>
+
+@if (selectedNode(); as n) {
+  <app-node-detail [node]="n" (closed)="selectedId.set(null)" (openNode)="selectedId.set($event)" />
+}

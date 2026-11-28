@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.angular/
+.tanstack/
+*.log
+.DS_Store
+*.mp4
+*.wav
+cockpit-site.zip
+function.zip
+deploy/aws/index.html

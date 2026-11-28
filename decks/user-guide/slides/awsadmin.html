@@ -1,0 +1,18 @@
+<section id="awsadmin">
+<div class="head">
+<p class="eyebrow">FOR ADMINISTRATORS</p>
+<h2>Turning on AI when the cockpit runs on PMI’s servers</h2>
+</div>
+<p style="font-size:28px; line-height:1.4; color:var(--muted); max-width:1500px;">Buyers can skip this page. PMI hosts every cockpit server itself. The AI models run in PMI’s own cloud accounts, Claude on AWS and GPT on Azure, reached over private links. An administrator sets this up once.</p>
+<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px;">
+<div class="card"><p class="tag">1 · TURN ON THE MODELS</p><p>Claude in AWS Bedrock and GPT in Azure OpenAI, in PMI’s own accounts and regions</p></div>
+<div class="card"><p class="tag">2 · PRIVATE LINKS</p><p>Direct Connect or VPN to AWS, ExpressRoute or VPN to Azure, private endpoints only</p></div>
+<div class="card"><p class="tag">3 · NO STORED KEYS</p><p>AWS: short-lived credentials with a PMI certificate. Azure: Entra ID sign-in</p></div>
+<div class="card"><p class="tag">4 · ROUTE AND CAP</p><p>Set each agent’s main model and standby; budget alerts on both clouds</p></div>
+</div>
+<div class="notyet">
+<p class="tt" style="flex-shrink:0;">HOW TO CHECK</p>
+<p>Until the links are in place, AI buttons read “rules” or “template”. Once all four steps are done, they show AI results.</p>
+</div>
+<aside>This page is for whoever runs the cockpit on PMI’s servers, not for day-to-day users. PMI hosts the web app, backend, database and logs in its own data centre. The AI models cannot run there: Claude cannot be installed on a customer’s own hardware, and the cockpit uses cloud models. So AI requests leave PMI only over private network links to two providers in PMI’s own accounts: Claude on Amazon Bedrock at AWS, and GPT models on Azure OpenAI at Microsoft. Step one: an administrator turns on Claude in Bedrock and a GPT deployment in Azure OpenAI, in PMI’s chosen regions; Bedrock is set to store no prompts, and PMI applies to Microsoft for modified abuse monitoring so Azure does not keep prompts for human review. Step two: PMI’s network team connects the data centre to private endpoints, through AWS Direct Connect or a site-to-site VPN for Bedrock and ExpressRoute or a VPN for Azure, so requests travel over private, encrypted connections. Step three: the backend signs in without stored keys: short-lived AWS credentials through IAM Roles Anywhere, using a certificate from PMI’s own certificate authority, and Microsoft Entra ID for Azure. Step four: in the backend’s AI settings, each agent gets a main model and a standby on the other cloud, chosen after a side-by-side test; if both fail, the rules answer. Budget alerts on both clouds warn before spend passes the agreed limit. Until then the cockpit runs on its rule-based fallbacks, and the Claude link remains the way to try the AI.</aside>
+</section>

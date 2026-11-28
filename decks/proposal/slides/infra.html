@@ -1,0 +1,48 @@
+<section id="infra" class="tight">
+<div class="head">
+<p class="eyebrow">UNDER THE HOOD</p>
+<h2>Frontend and backend infrastructure</h2>
+</div>
+<div class="infra">
+<div class="tier front">
+<p class="tt">FRONTEND</p>
+<p class="tsub">Runs in each viewer’s browser</p>
+<p class="it"><b>Angular 22.2</b> app with signals, no zone.js</p>
+<p class="it"><b>10 pages</b>, switched by the link’s #name</p>
+<p class="it"><b>Charts</b> drawn as SVG by the app itself</p>
+<p class="it"><b>SheetJS</b> reads CSV and Excel uploads</p>
+<p class="it"><b>Sign-in</b>: shared demo accounts admin and owner, checked by SHA-256 hash in the browser</p>
+<p class="it"><b>Offline mode</b> keeps the same data in browser storage</p>
+</div>
+<div class="wires">
+<div class="wire">
+<p class="wl">Live data</p>
+<x-connector head="both"></x-connector>
+<p class="wd">reads, writes, live updates</p>
+</div>
+<div class="wire">
+<p class="wl">AI requests</p>
+<x-connector head="both"></x-connector>
+<p class="wd">prompt out, JSON answer back</p>
+</div>
+<div class="wire">
+<p class="wl">Identity</p>
+<x-connector head="both"></x-connector>
+<p class="wd">who is viewing, what they may do</p>
+</div>
+</div>
+<div class="tier back">
+<p class="tt">BACKEND</p>
+<p class="tsub">claude.ai platform: no server of our own</p>
+<p class="it"><b>Hosting</b>: one HTML file served as a Claude artifact</p>
+<p class="it"><b>Document database</b>: 10 collections, such as deals, claims, requests and forecasts</p>
+<p class="it"><b>Claude AI</b>: quick model tier, on the viewer’s own usage</p>
+<p class="it"><b>Sharing</b>: the Share menu sets viewer, contributor or editor access</p>
+</div>
+</div>
+<div class="notyet">
+<p class="tt">NOT IN THIS VERSION</p>
+<p>No ERP or supplier connection: replies and invoice checks are simulated. No company single sign-on.</p>
+</div>
+<aside>There is no backend of our own to run. The whole frontend is one Angular 22 application that loads in the browser from a single HTML file. Everything server-side comes from the claude.ai platform. A document database holds the workspace in ten collections: datasets, config, requests, deals, signals, fixes, claims, calls, forecasts and AI calls. The app subscribes to them, so changes reach everyone live. AI requests go to Claude on the quick model tier and come back as JSON the app checks before using, billed to the viewer’s own usage. The viewer’s profile records who did what, and the Share menu decides who can view, contribute or reset. Offline, as a single file or local project, the app runs the same data layer on browser storage and swaps AI for built-in rules. A production deployment would add an ERP and supplier connection and company single sign-on.</aside>
+</section>

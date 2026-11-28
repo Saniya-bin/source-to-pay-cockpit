@@ -1,0 +1,52 @@
+SOURCE-TO-PAY COCKPIT – DEMO VIDEO TRANSCRIPT
+Length: 5 minutes · Language: English
+Demo on fictional PMI-style data. Supplier replies and invoice checks are simulated.
+
+
+[0:00] OPENING
+Welcome to the Source-to-Pay Cockpit, shown on PMI-style demo data. Here the agents run on their built-in rules, and supplier replies are simulated.
+
+[0:10] SIGN IN
+First, sign in. Each role has its own username. Admin is for Admins, who see every page; owner is for Procurement Owners, who start on Spend. Ask the cockpit owner for the password. Usernames ignore capital letters.
+
+[0:24] VALUE AT STAKE
+This is Value at stake, the home page. For each of the four levers, it sets a peer benchmark next to what this workspace has actually captured. After one working session, that’s ten thousand dollars from tail spend, seven hundred and twenty-two thousand from should-cost, and a hundred and five thousand recovered from leakage.
+
+[0:48] SPEND
+Everything starts with clean spend. Here, twenty-one lines worth four point three million dollars are classified and accepted. The AI suggests a category for each line, and anything under eighty percent confidence gets a buyer’s review. Duplicate supplier names, like “Northboard Pkg.”, are merged, so every report uses one clean name.
+
+[1:12] TAIL SPEND
+Tail spend covers twelve small suppliers that no buyer has time to negotiate. The agent prepares the asks, a discount or a move to a preferred contract, and a buyer approves every email before it goes out. When replies come in, counter-offers can be accepted. Savings only count once agreed: about ten thousand dollars a year so far.
+
+[1:36] PRICE FORECAST
+The price forecast tracks six materials, from flue-cured leaf to acetate tow. Each chart shows the history, the median forecast and an eighty percent range. Right now, leaf reads “Lock price now”, and one click publishes the path to the budget.
+
+[1:53] SHOULD-COST
+Should-cost builds what an item ought to cost from its drivers, never from the supplier’s quote. Northboard quotes four point one cents a stick; the drivers justify three point four five. That gap is worth two point nine million dollars a year, and “Use as target” sends it to the negotiation.
+
+[2:14] NEGOTIATE
+In Negotiate, each deal has a brief: an anchor, a target and a walk-away, with a green zone where you want to settle. We opened at three point four five cents, the should-cost floor. After four moves, Northboard agreed at three point nine four, worth seven hundred and twenty-two thousand dollars a year, and the price went straight onto the contract.
+
+[2:37] LEAKAGE
+Leakage checks every invoice line against the contract price valid on its date. It found a hundred and eighty thousand dollars: prices above contract, duplicates, over-billed quantities and payment terms. Claims go out as one letter per supplier, and only a booked credit note counts. So far, a hundred and five thousand dollars is back.
+
+[3:03] INTAKE
+Intake lets anyone ask for a purchase in plain words, like “forty million acetate filters for Kraków, before June.” The policy, written in code, checks every rule. Within the limits, an order is raised with no buyer involved; everything else goes to buyer review.
+
+[3:22] PRODUCTIVITY
+Productivity counts time saved only from finished work. In this session, that’s seventeen buyer hours from thirty-eight finished items. Team size and rates are set here; the demo assumes six buyers at eighty-five dollars an hour.
+
+[3:39] YOUR DATA
+On Your data, admins upload spend lines, invoices or commodity indices from CSV or Excel. Column names match loosely. Restore demo brings the sample back, and Reset workspace clears everything.
+
+[3:54] GETTING HELP
+Help is always one click away. Read me opens the full guide, and Ask Me Your Problem answers procurement and how-to questions using the workspace’s own figures.
+
+[4:06] HOW IT FITS TOGETHER
+Behind the pages, seven agents share one workspace. The forecast feeds should-cost, and should-cost sets the negotiation’s floor. Agreed prices form the price book that Leakage checks and Intake orders from. And a person approves anything that leaves the cockpit.
+
+[4:26] MICROSOFT TEAMS (ILLUSTRATION OF THE PROPOSED APP)
+The cockpit can also work inside Microsoft Teams, where buyers already are. Today it can open as a Teams tab, once PMI’s Teams admin allows the app. Next, approval cards: an agreed price arrives in chat, and the buyer approves or rejects it. Later, buyers can ask the cockpit in chat. A person still approves what goes out.
+
+[4:50] CLOSING
+The AI suggests; you decide. That’s the Source-to-Pay Cockpit, shown here on fictional demo data.

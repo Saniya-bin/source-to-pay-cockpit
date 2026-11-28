@@ -1,0 +1,39 @@
+<section id="livesecurity" class="tight">
+<div class="head">
+<p class="eyebrow">PROPOSAL · LIVE AT PMI</p>
+<h2>Security controls</h2>
+</div>
+<div class="grid3">
+<div class="card">
+<p class="tag">ACCESS</p>
+<h3>Company sign-on</h3>
+<p>Single sign-on with multi-factor authentication replaces today’s shared demo accounts, admin and owner. Roles come from the company directory.</p>
+</div>
+<div class="card">
+<p class="tag">APPROVAL</p>
+<h3>A person signs off</h3>
+<p>No write reaches a system of record without a named approver. Finance approves claims and credit notes; orders follow the intake limits.</p>
+</div>
+<div class="card">
+<p class="tag">CONNECTIONS</p>
+<h3>Least privilege</h3>
+<p>One service account per system, read-only wherever the cockpit only reads. Keys live in PMI’s vault; AI requests leave only over private links. Plant systems only through their DMZ.</p>
+</div>
+<div class="card">
+<p class="tag">PROTECTION</p>
+<h3>Encrypted end to end</h3>
+<p>TLS for every connection; the operational database and backups encrypted at rest.</p>
+</div>
+<div class="card">
+<p class="tag">AUDIT</p>
+<h3>Every action logged</h3>
+<p>Each agent step, AI call, approval and write-back is recorded with who, when and what changed.</p>
+</div>
+<div class="card">
+<p class="tag">MONITORING</p>
+<h3>Alerts and limits</h3>
+<p>Alerts on failed syncs and unusual write volumes. A spending cap on AI usage, as the cockpit’s budget meter does today.</p>
+</div>
+</div>
+<aside>This replaces the demo’s controls, which are not security: today everyone signs in to one of two shared demo accounts, admin or owner, the check runs in the browser, and anyone with the link sees the shared data. Shared accounts also mean the audit trail cannot say which person acted. In a live deployment, access comes from company single sign-on and directory roles such as Admin, Procurement Owner, Buyer and Finance approver. The cockpit already asks a person to approve every supplier email, claim and order; live, that approval becomes the gate for every write into Coupa, PMI’s ERP and the other PMI systems, and Finance approves anything touching payments or credit notes. Intake keeps its limits: automatic orders only under 25,000 dollars on a frame contract, or up to 250,000 on a full match. The activity and AI-usage logs the cockpit keeps today become the audit trail.</aside>
+</section>

@@ -1,0 +1,83 @@
+<section id="stackmap" class="tight">
+<div class="head">
+<p class="eyebrow">UNDER THE HOOD</p>
+<h2>The stack, layer by layer</h2>
+</div>
+<div class="bd">
+<div class="bd-main">
+<div class="bd-user">
+<p class="bd-tag">VIEWER’S BROWSER</p>
+<p>Signs in as admin or owner, one shared demo account per role, and sees only that role’s pages</p>
+</div>
+<div class="bd-arrow"><x-shape kind="arrow-down"></x-shape></div>
+<div class="bd-app">
+<p class="bd-tag">ANGULAR 22.2 APPLICATION · ONE PAGE</p>
+<div class="bd-chips">
+<p class="chip">Value at stake</p>
+<p class="chip">Spend</p>
+<p class="chip">Tail spend</p>
+<p class="chip">Should-cost</p>
+<p class="chip">Price forecast</p>
+<p class="chip">Negotiate</p>
+<p class="chip">Leakage</p>
+<p class="chip">Intake</p>
+<p class="chip">Productivity</p>
+<p class="chip">Your data</p>
+</div>
+<div class="bd-chips">
+<p class="chip tech">Signals, no zone.js</p>
+<p class="chip tech">#name page links</p>
+<p class="chip tech">SVG charts</p>
+<p class="chip tech">Rule-based fallbacks</p>
+</div>
+</div>
+<div class="bd-arrows">
+<div><x-shape kind="arrow-down"></x-shape></div>
+<div><x-shape kind="arrow-down"></x-shape></div>
+<div><x-shape kind="arrow-down"></x-shape></div>
+</div>
+<div class="bd-services">
+<div class="svc">
+<p class="bd-tag">CLAUDE.AI SERVICE</p>
+<p class="name">Shared database</p>
+<p class="fallback">Without it: this browser’s storage only</p>
+</div>
+<div class="svc">
+<p class="bd-tag">CLAUDE.AI SERVICE</p>
+<p class="name">Claude AI</p>
+<p class="fallback">Without it: keyword rules and templates</p>
+</div>
+<div class="svc">
+<p class="bd-tag">CLAUDE.AI SERVICE</p>
+<p class="name">Viewer profile</p>
+<p class="fallback">Records who took each action</p>
+</div>
+</div>
+<div class="bd-host">
+<p class="bd-tag">HOSTING</p>
+<p>Claude artifact on claude.ai: one self-contained HTML file, private until shared</p>
+</div>
+</div>
+<div class="bd-side">
+<p class="bd-tag">LOADED FROM OUTSIDE</p>
+<div class="ext">
+<p class="name">SheetJS 0.18.5</p>
+<p class="does">From cdnjs, only when you import a CSV or Excel file</p>
+</div>
+<div class="ext">
+<p class="name">Google Fonts</p>
+<p class="does">Newsreader, Instrument Sans, JetBrains Mono</p>
+</div>
+<p class="bd-tag">OTHER WAYS TO RUN</p>
+<div class="ext">
+<p class="name">Single HTML file</p>
+<p class="does">Double-click to open; work stays in that browser</p>
+</div>
+<div class="ext">
+<p class="name">Angular source</p>
+<p class="does">Node.js 20+, npm start, localhost:4200</p>
+</div>
+</div>
+</div>
+<aside>Read the diagram top to bottom. The viewer signs in with a role, which decides the pages they see. All ten pages live in one Angular 22 application that keeps its state in signals, switches pages through the link’s #name and draws its own SVG charts. The app calls three claude.ai services: the shared database for the live workspace, Claude for the seven agents and the assistant, and the viewer’s profile to record who did what. Each has a fallback, so the cockpit still works offline as a single file, with browser storage and rule-based steps. The whole app is one HTML file hosted as a Claude artifact. The only outside pieces are SheetJS, loaded when a spreadsheet is imported, and Google Fonts.</aside>
+</section>

@@ -1,0 +1,94 @@
+<section id="liveflow" class="net-slide">
+<div class="head">
+<h2>Proposed connection flow at PMI</h2>
+<p class="legend">The cockpit’s own parts run on PMI’s servers; only AI requests leave, over private links to AWS and Azure. One-way arrows are reads; two-way arrows also write back, only after a person approves. Amber: the plant network, read only through its DMZ.</p>
+</div>
+<!-- host at canvas (128,228).
+ USERS 0,300,220,120  SSO 300,96,240,120  WEB 300,300,240,120
+ AI 620,96,280,120  BACKEND 620,290,280,140  DB 620,520,280,120
+ INTEGRATION 980,8,260,696
+ systems x1320 w344 h56, tops 8 + 64 per row: write-back systems first, read-only next, MES last -->
+<div class="net">
+<div class="nb store" style="left:0px; top:300px; width:220px; height:120px;">
+<p class="pg">People</p>
+<p class="nm">Procurement team</p>
+</div>
+<div class="nb derived" style="left:300px; top:96px; width:240px; height:120px;">
+<p class="pg">Identity</p>
+<p class="nm">Company single sign-on</p>
+</div>
+<div class="nb agent" style="left:300px; top:300px; width:240px; height:120px;">
+<p class="pg">In the browser</p>
+<p class="nm">Cockpit web app</p>
+</div>
+<div class="nb derived" style="left:620px; top:96px; width:280px; height:120px;">
+<p class="pg">AI · private links</p>
+<p class="nm">Claude on AWS · GPT on Azure</p>
+</div>
+<div class="nb agent" style="left:620px; top:290px; width:280px; height:140px;">
+<p class="pg">Cockpit backend</p>
+<p class="nm">Roles, approval gate, audit log</p>
+</div>
+<div class="nb dstore" style="left:620px; top:520px; width:280px; height:120px;">
+<p class="pg">Operational database</p>
+<p class="nm">Deals, claims, requests, logs</p>
+</div>
+<div class="nb agent" style="left:980px; top:8px; width:260px; height:696px;">
+<p class="pg">Integration layer</p>
+<p class="nm">Scheduled reads</p>
+<p class="nm">Write-back queue, released on approval</p>
+<p class="nm">Field mapping and retries</p>
+</div>
+<div class="nb store" style="left:1320px; top:8px; width:344px; height:56px;">
+<p class="nm">Coupa: orders, invoices</p>
+</div>
+<div class="nb store" style="left:1320px; top:72px; width:344px; height:56px;">
+<p class="nm">[ERP]: payments, stock</p>
+</div>
+<div class="nb store" style="left:1320px; top:136px; width:344px; height:56px;">
+<p class="nm">[E-sourcing tool]</p>
+</div>
+<div class="nb store" style="left:1320px; top:200px; width:344px; height:56px;">
+<p class="nm">[Contract repository]</p>
+</div>
+<div class="nb store" style="left:1320px; top:264px; width:344px; height:56px;">
+<p class="nm">[Spend analytics]</p>
+</div>
+<div class="nb store" style="left:1320px; top:328px; width:344px; height:56px;">
+<p class="nm">[Supplier risk tool]</p>
+</div>
+<div class="nb store" style="left:1320px; top:392px; width:344px; height:56px;">
+<p class="nm">Market data and news</p>
+</div>
+<div class="nb store" style="left:1320px; top:456px; width:344px; height:56px;">
+<p class="nm">[PLM]: specs, BOMs</p>
+</div>
+<div class="nb store" style="left:1320px; top:520px; width:344px; height:56px;">
+<p class="nm">[Quality system]</p>
+</div>
+<div class="nb store" style="left:1320px; top:584px; width:344px; height:56px;">
+<p class="nm">[Warehouse system]</p>
+</div>
+<div class="nb store" style="left:1320px; top:648px; width:344px; height:56px; border-color:#8a5008; background:#fbefd9;">
+<p class="nm" style="color:#8a5008;">[MES], via plant DMZ</p>
+</div>
+</div>
+<x-connector x1="348" y1="588" x2="428" y2="588"></x-connector>
+<x-connector x1="548" y1="444" x2="548" y2="528" head="both"></x-connector>
+<x-connector x1="668" y1="588" x2="748" y2="588" head="both"></x-connector>
+<x-connector x1="888" y1="444" x2="888" y2="518" head="both"></x-connector>
+<x-connector x1="888" y1="658" x2="888" y2="748" head="both"></x-connector>
+<x-connector x1="1028" y1="588" x2="1108" y2="588" head="both"></x-connector>
+<x-connector x1="1448" y1="264" x2="1368" y2="264" head="both"></x-connector>
+<x-connector x1="1448" y1="328" x2="1368" y2="328" head="both"></x-connector>
+<x-connector x1="1448" y1="392" x2="1368" y2="392" head="both"></x-connector>
+<x-connector x1="1448" y1="456" x2="1368" y2="456" head="both"></x-connector>
+<x-connector x1="1448" y1="520" x2="1368" y2="520"></x-connector>
+<x-connector x1="1448" y1="584" x2="1368" y2="584"></x-connector>
+<x-connector x1="1448" y1="648" x2="1368" y2="648"></x-connector>
+<x-connector x1="1448" y1="712" x2="1368" y2="712"></x-connector>
+<x-connector x1="1448" y1="776" x2="1368" y2="776"></x-connector>
+<x-connector x1="1448" y1="840" x2="1368" y2="840"></x-connector>
+<x-connector x1="1448" y1="904" x2="1368" y2="904"></x-connector>
+<aside>Proposed flow, left to right. People sign in through company single sign-on, which replaces the demo passwords and supplies roles from the company directory. The web app stays an Angular front end but talks to a cockpit backend instead of the claude.ai database; the web app, backend, database and integration layer all run on PMI’s own servers. The backend checks roles, holds the approval gate and writes an audit log; its operational database keeps the cockpit’s own records such as deals, claims, requests and the activity log. AI calls are the only traffic that leaves for the AI: they go from the backend over private network links to Claude on Amazon Bedrock in PMI’s AWS account or GPT models on Azure OpenAI in PMI’s Azure subscription, using short-lived credentials or Entra ID sign-in, so no AI keys are stored in the browser or on disk. An integration layer reads from each system of record on a schedule and queues every write-back until a person approves it. Coupa orders and invoices, PMI’s ERP, sourcing and contracts are read and written back. Spend, supplier risk, market data, product data, quality and warehouse systems are read only. MES is read only too, and is reached only through the plant network’s DMZ or its data historian, never directly, so the cockpit can never send anything to the shop floor. Bracketed systems are placeholders until PMI confirms them. Technology choices for the backend, database and integration layer are open and should follow company standards.</aside>
+</section>

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.16",
+  "version": "1.0.0",
+  "id": "22da4b02-bc55-4306-9533-35e9ac1d1269",
+  "developer": {
+    "name": "Source-to-Pay Cockpit (demo)",
+    "websiteUrl": "https://staging.dy2y6b5a86ru4.amplifyapp.com/",
+    "privacyUrl": "https://staging.dy2y6b5a86ru4.amplifyapp.com/",
+    "termsOfUseUrl": "https://staging.dy2y6b5a86ru4.amplifyapp.com/"
+  },
+  "name": {
+    "short": "S2P Cockpit",
+    "full": "Source-to-Pay Cockpit (demo)"
+  },
+  "description": {
+    "short": "Procurement cockpit demo: spend, tail spend, should-cost, leakage and intake.",
+    "full": "Opens the Source-to-Pay Cockpit demo inside Teams. Demo only: fictional PMI-style data, browser-only mode, rule-based agents with no AI. Each person's work stays in their own browser. Not an official PMI system."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#17406F",
+  "staticTabs": [
+    {
+      "entityId": "cockpit",
+      "name": "Cockpit",
+      "contentUrl": "https://staging.dy2y6b5a86ru4.amplifyapp.com/",
+      "websiteUrl": "https://staging.dy2y6b5a86ru4.amplifyapp.com/",
+      "scopes": [
+        "personal"
+      ]
+    }
+  ],
+  "permissions": [],
+  "validDomains": [
+    "staging.dy2y6b5a86ru4.amplifyapp.com"
+  ]
+}

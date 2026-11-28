@@ -1,0 +1,73 @@
+<section id="agentmap" class="net-slide">
+<div class="head">
+<p class="eyebrow">UNDER THE HOOD</p>
+<h2>How the agents connect</h2>
+</div>
+<!-- host at canvas (128,228). Boxes in host coords:
+ D 0,8,220,536  SC 351,60,230,124  TN 712,60,230,124  MR 351,420,230,124  CA 712,420,230,124
+ OW 1073,240,230,124  CW 1434,60,230,124  PB 1434,240,230,124  IA 1434,420,230,124  WS 0,600,1664,120 -->
+<div class="net">
+<div class="nb store" style="left:0px; top:8px; width:220px; height:536px;">
+<p class="pg">Your data</p>
+<p class="nm">Uploads</p>
+<p class="ds">Spend lines, invoices and commodity indices</p>
+</div>
+<div class="nb agent" style="left:351px; top:60px; width:230px; height:124px;">
+<p class="pg">Spend</p>
+<p class="nm">Spend classifier</p>
+</div>
+<div class="nb agent" style="left:712px; top:60px; width:230px; height:124px;">
+<p class="pg">Tail spend</p>
+<p class="nm">Tail negotiator</p>
+</div>
+<div class="nb agent" style="left:351px; top:420px; width:230px; height:124px;">
+<p class="pg">Price forecast</p>
+<p class="nm">Market reader</p>
+</div>
+<div class="nb agent" style="left:712px; top:420px; width:230px; height:124px;">
+<p class="pg">Should-cost</p>
+<p class="nm">Cost analyst</p>
+</div>
+<div class="nb agent" style="left:1073px; top:240px; width:230px; height:124px;">
+<p class="pg">Negotiate</p>
+<p class="nm">Offer writer</p>
+</div>
+<div class="nb agent" style="left:1434px; top:60px; width:230px; height:124px;">
+<p class="pg">Leakage</p>
+<p class="nm">Claim writer</p>
+</div>
+<div class="nb store" style="left:1434px; top:240px; width:230px; height:124px;">
+<p class="pg">Shared</p>
+<p class="nm">Contract price book</p>
+</div>
+<div class="nb agent" style="left:1434px; top:420px; width:230px; height:124px;">
+<p class="pg">Intake</p>
+<p class="nm">Intake agent</p>
+</div>
+<div class="nb ws" style="left:0px; top:600px; width:1664px; height:120px;">
+<p class="pg">SHARED WORKSPACE</p>
+<p class="ds">Every agent reads and writes here, and a person approves each send. Productivity counts every finished item; Ask Me Your Problem reads it all and changes nothing.</p>
+</div>
+</div>
+<x-connector x1="348" y1="350" x2="479" y2="350"></x-connector>
+<x-connector x1="348" y1="710" x2="479" y2="710"></x-connector>
+<x-connector x1="348" y1="258" x2="1677" y2="288" route="hv"></x-connector>
+<x-connector x1="709" y1="350" x2="840" y2="350"></x-connector>
+<x-connector x1="594" y1="412" x2="1201" y2="530" route="vh"></x-connector>
+<x-connector x1="709" y1="710" x2="840" y2="710"></x-connector>
+<x-connector x1="1070" y1="710" x2="1316" y2="592" route="hv"></x-connector>
+<x-connector x1="1431" y1="530" x2="1562" y2="530"></x-connector>
+<x-connector x1="1070" y1="350" x2="1562" y2="350"></x-connector>
+<x-connector x1="1677" y1="468" x2="1677" y2="412"></x-connector>
+<x-connector x1="1677" y1="592" x2="1677" y2="648"></x-connector>
+<p class="el" style="left:356px; top:282px; width:115px;">spend lines</p>
+<p class="el" style="left:356px; top:672px; width:115px;">indices</p>
+<p class="el" style="left:1218px; top:268px; width:200px;">invoices</p>
+<p class="el" style="left:717px; top:282px; width:115px;">tail suppliers</p>
+<p class="el" style="left:855px; top:492px; width:220px;">opportunities</p>
+<p class="el" style="left:717px; top:642px; width:115px;">index prices</p>
+<p class="el" style="left:1085px; top:720px; width:200px;">target floor</p>
+<p class="el" style="left:1436px; top:462px; width:116px;">agreed price</p>
+<p class="el" style="left:1090px; top:312px; width:300px;">price not applied</p>
+<aside>Read it left to right. Your uploads feed three places: spend lines go to the spend classifier, commodity indices to the market reader, and invoices straight to Leakage. The classifier hands the tail list to the tail negotiator and the bigger opportunities to Negotiate. The market reader’s forecast sets the index-linked prices in the cost analyst’s should-cost, whose floor becomes the negotiation target. Agreed prices go onto the contract price book. Leakage checks every invoice against that price book, including tail deals the supplier didn’t apply, and Intake uses the same price book as its catalogue; orders raised there are checked against their own price and quantity. Underneath, everything lives in one shared workspace, a person approves anything that would go to a supplier, Productivity counts each finished item, and the Ask Me Your Problem assistant reads it all without changing anything.</aside>
+</section>

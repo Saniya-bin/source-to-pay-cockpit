@@ -1,0 +1,15 @@
+#stage { --ground:#0B1D33; --main:#17406F; --second:#E8EEF6; --accent:#E7AD55; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
+#stage { --deep:color-mix(in srgb, var(--ground) 88%, black); --glow:color-mix(in srgb, var(--main) 55%, var(--ground)); --hair:color-mix(in srgb, var(--second) 14%, transparent); --soft:color-mix(in srgb, var(--second) 72%, var(--ground)); --veil:color-mix(in srgb, var(--ground) 45%, transparent) }
+.ground { position:absolute; inset:0; background:var(--ground) }
+.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:24px } .words > * { margin:0 }
+.line { font-family:Newsreader, var(--display, var(--sans, system-ui, sans-serif)); font-size:96px; line-height:1.05; font-weight:600 } .sub { font-size:40px; line-height:1.3 }
+.kicker { font-size:26px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--accent) }
+.tour-ground { background:radial-gradient(120% 90% at 50% 0%, var(--glow), var(--ground) 70%) }
+.tour-view { position:absolute; left:0; top:176px; width:1920px; height:904px; overflow:hidden }
+.tour-cam { position:absolute; left:0; top:0; width:1440px; height:900px; transform-origin:0 0 }
+.tour-win { position:absolute; inset:0; border-radius:14px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.45) }
+.tour-shot { display:block; width:1440px; height:900px }
+.tour-ring { position:absolute; border:3px solid var(--accent); border-radius:14px; box-shadow:0 0 0 4000px var(--veil) }
+.subs { position:absolute; left:0; right:0; top:0; height:176px; background:var(--deep); border-bottom:1px solid var(--hair) }
+.subs-chapter { position:absolute; left:96px; top:22px; margin:0 }
+.sub-line { position:absolute; left:96px; top:64px; margin:0; max-width:1728px; font-size:40px; line-height:1.25; color:var(--second) }

@@ -1,0 +1,63 @@
+<section id="roadmap" class="tight">
+<div class="head">
+<p class="eyebrow">PROPOSAL · LIVE AT PMI</p>
+<h2>Implementation roadmap</h2>
+</div>
+<div class="road">
+<div class="ph">
+<p class="when">1 · 4–6 WEEKS</p>
+<h3>Mobilise</h3>
+<ul>
+<li>Confirm owner and access for each system</li>
+<li>Agree AI terms with AWS and Microsoft; order both private links</li>
+<li>Test Claude and GPT side by side on the demo’s tasks</li>
+<li>Set data classes and retention</li>
+</ul>
+<p class="gate"><b>Gate:</b> security and privacy sign-off</p>
+</div>
+<div class="ph">
+<p class="when">2 · 8–10 WEEKS</p>
+<h3>Foundation</h3>
+<ul>
+<li>On PMI’s servers: single sign-on, backend, database, audit log</li>
+<li>Read spend from [PMI spend analytics], suppliers from Coupa</li>
+<li>Spend and Tail spend on live data</li>
+</ul>
+<p class="gate"><b>Gate:</b> spend totals match PMI’s spend reports; security test passed</p>
+</div>
+<div class="ph">
+<p class="when">3 · ABOUT 8 WEEKS</p>
+<h3>Read live data</h3>
+<ul>
+<li>Invoices from Coupa; prices from [PMI contract repository]</li>
+<li>Market data feed for the forecast</li>
+<li>Leakage and should-cost live, still read-only</li>
+<li>Quality, product and warehouse data</li>
+</ul>
+<p class="gate"><b>Gate:</b> Finance validates a sample of leakage findings</p>
+</div>
+<div class="ph">
+<p class="when">4 · 10–12 WEEKS</p>
+<h3>Write back</h3>
+<ul>
+<li>Approval gate switched on</li>
+<li>Claims to Coupa and [PMI ERP], with Finance</li>
+<li>Agreed prices to [PMI contract repository]</li>
+</ul>
+<p class="gate"><b>Gate:</b> no write without an approver in the audit log</p>
+</div>
+<div class="ph last">
+<p class="when">5 · THEN ONGOING</p>
+<h3>Agentic intake, scale</h3>
+<ul>
+<li>Requests become Coupa requisitions and orders, within intake limits</li>
+<li>Fit PMI’s “No PO, No Pay” ordering rules</li>
+<li>Roll out by category and market</li>
+<li>MES feed, read only, after plant security review</li>
+</ul>
+<p class="gate"><b>Gate:</b> touchless rate and override targets [__%]</p>
+</div>
+</div>
+<p class="small">Durations are indicative, to be validated with IT, Finance and the system owners. Each phase starts only after the previous gate.</p>
+<aside>The order is deliberate: read before write. Phase one settles the decisions that block everything else: who owns each system and grants access, the AI terms with AWS and Microsoft, a side-by-side test of Claude and GPT on the demo’s tasks, and the data classes and retention periods from the governance slide. It also orders the private network links, which can take weeks to deliver; a site-to-site VPN can carry AI calls until they are ready. Phase two builds the secure foundation and puts the first two pages on real data, read-only, so people can trust the numbers. Phase three connects invoices, contract prices, market data and the quality, product and warehouse systems, so Leakage and Should-cost show real findings, still without writing anything. Phase four switches on the approval gate and the first write-backs, with Finance approving anything that touches payments or credit notes. Phase five turns on agentic ordering within the intake limits, creating Coupa requisitions and orders under PMI’s “No PO, No Pay” rule, then scales by category and market; the MES feed joins then, read only, once PMI’s plant security team has approved it. Indicatively, write-back is reached in roughly 30 to 36 weeks.</aside>
+</section>

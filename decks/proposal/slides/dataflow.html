@@ -1,0 +1,101 @@
+<section id="dataflow" class="net-slide">
+<div class="head">
+<h2>Data flow between the agents</h2>
+<p class="legend">Navy boxes are agents. Lined boxes are data stores in the shared workspace. The dashed box is computed, not stored.</p>
+</div>
+<!-- host at canvas (128,228). Columns left 0,288,576,864,1152,1444 (w 220); rows top 48,248,448 (h 116).
+ r0: SPEND c0, SC c1, TN c2
+ r1: IDX c0, MR c1, FC c2, CA c3, OW c4, DEALS c5
+ r2: REQ c0, IA c1, PB c2, INV c3, CW c4, CLAIMS c5
+ band 0,616,1664,100 -->
+<div class="net">
+<div class="nb dstore" style="left:0px; top:48px; width:220px; height:116px;">
+<p class="pg">Store</p>
+<p class="nm">Spend data and tail asks</p>
+</div>
+<div class="nb agent" style="left:288px; top:48px; width:220px; height:116px;">
+<p class="pg">Spend</p>
+<p class="nm">Spend classifier</p>
+</div>
+<div class="nb agent" style="left:576px; top:48px; width:220px; height:116px;">
+<p class="pg">Tail spend</p>
+<p class="nm">Tail negotiator</p>
+</div>
+<div class="nb dstore" style="left:0px; top:248px; width:220px; height:116px;">
+<p class="pg">Store</p>
+<p class="nm">Commodity indices</p>
+</div>
+<div class="nb agent" style="left:288px; top:248px; width:220px; height:116px;">
+<p class="pg">Price forecast</p>
+<p class="nm">Market reader</p>
+</div>
+<div class="nb dstore" style="left:576px; top:248px; width:220px; height:116px;">
+<p class="pg">Store</p>
+<p class="nm">Forecasts and signals</p>
+</div>
+<div class="nb agent" style="left:864px; top:248px; width:220px; height:116px;">
+<p class="pg">Should-cost</p>
+<p class="nm">Cost analyst</p>
+</div>
+<div class="nb agent" style="left:1152px; top:248px; width:220px; height:116px;">
+<p class="pg">Negotiate</p>
+<p class="nm">Offer writer</p>
+</div>
+<div class="nb dstore" style="left:1444px; top:248px; width:220px; height:116px;">
+<p class="pg">Store</p>
+<p class="nm">Deals</p>
+</div>
+<div class="nb dstore" style="left:0px; top:448px; width:220px; height:116px;">
+<p class="pg">Store</p>
+<p class="nm">Purchase requests</p>
+</div>
+<div class="nb agent" style="left:288px; top:448px; width:220px; height:116px;">
+<p class="pg">Intake</p>
+<p class="nm">Intake agent</p>
+</div>
+<div class="nb derived" style="left:576px; top:448px; width:220px; height:116px;">
+<p class="pg">Computed</p>
+<p class="nm">Contract price book</p>
+</div>
+<div class="nb dstore" style="left:864px; top:448px; width:220px; height:116px;">
+<p class="pg">Store</p>
+<p class="nm">Invoices</p>
+</div>
+<div class="nb agent" style="left:1152px; top:448px; width:220px; height:116px;">
+<p class="pg">Leakage</p>
+<p class="nm">Claim writer</p>
+</div>
+<div class="nb dstore" style="left:1444px; top:448px; width:220px; height:116px;">
+<p class="pg">Store</p>
+<p class="nm">Claims and fixes</p>
+</div>
+<div class="nb ws" style="left:0px; top:616px; width:1664px; height:100px;">
+<p class="pg">EVERY AGENT</p>
+<p class="ds">also writes the activity log and AI usage, which Productivity and Value at stake read. Admin uploads fill the spend, index and invoice stores.</p>
+</div>
+</div>
+<x-connector x1="348" y1="334" x2="416" y2="334" head="both"></x-connector>
+<x-connector x1="814" y1="248" x2="814" y2="276"></x-connector>
+<x-connector x1="238" y1="248" x2="814" y2="248" head="none"></x-connector>
+<x-connector x1="238" y1="248" x2="238" y2="276"></x-connector>
+<x-connector x1="526" y1="392" x2="1390" y2="434" route="vh" head="none"></x-connector>
+<x-connector x1="1390" y1="434" x2="1390" y2="476"></x-connector>
+<x-connector x1="348" y1="534" x2="416" y2="534"></x-connector>
+<x-connector x1="636" y1="534" x2="704" y2="534" head="both"></x-connector>
+<x-connector x1="924" y1="534" x2="992" y2="534"></x-connector>
+<x-connector x1="1212" y1="534" x2="1280" y2="534"></x-connector>
+<x-connector x1="1500" y1="534" x2="1572" y2="534" head="both"></x-connector>
+<x-connector x1="1682" y1="592" x2="814" y2="634" route="vh" head="none"></x-connector>
+<x-connector x1="814" y1="634" x2="814" y2="676"></x-connector>
+<x-connector x1="924" y1="334" x2="958" y2="334" head="none"></x-connector>
+<x-connector x1="958" y1="334" x2="958" y2="734" head="none"></x-connector>
+<x-connector x1="958" y1="734" x2="992" y2="734"></x-connector>
+<x-connector x1="704" y1="734" x2="636" y2="734"></x-connector>
+<x-connector x1="416" y1="734" x2="348" y2="734" head="both"></x-connector>
+<x-connector x1="1212" y1="734" x2="1280" y2="734"></x-connector>
+<x-connector x1="814" y1="792" x2="814" y2="816" head="none"></x-connector>
+<x-connector x1="814" y1="816" x2="1390" y2="816" head="none"></x-connector>
+<x-connector x1="1390" y1="816" x2="1390" y2="792"></x-connector>
+<x-connector x1="1500" y1="734" x2="1572" y2="734"></x-connector>
+<aside>Top row: the spend classifier reads and rewrites the spend data store: categories, supplier rules and merged names. The tail negotiator reads its tail list from the same store and saves its asks back there. The spend classifier’s opportunities feed the offer writer. Middle row: commodity indices feed the market reader, which writes forecasts and market signals; the cost analyst reads the forecast for its index-linked prices and passes its target floor to the offer writer, which reads and writes deals. Bottom row: agreed deals update the contract price book, which is computed rather than stored. The intake agent uses it as its catalogue and saves purchase requests. The claim writer checks the invoices store against the price book and writes claims and root-cause fixes. When a tail supplier ignores an agreed price, the tail negotiator adds that invoice to the invoices store for Leakage. In the database these stores are datasets/spend, datasets/indices, datasets/invoices, signals, forecasts, deals, requests, claims and fixes, with calls and aicalls as the activity log and AI usage. Should-cost inputs are kept in config/shouldcost.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="teams" class="tight">
+<div class="head">
+<p class="eyebrow">PROPOSAL · LIVE AT PMI</p>
+<h2>The cockpit in Microsoft Teams</h2>
+</div>
+<p style="font-size:28px; line-height:1.4; color:var(--muted);">Buyers already work in Teams. The cockpit can meet them there in three steps, each tied to a roadmap phase.</p>
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px;">
+<div class="card"><p class="tag">1 · TAB · DEMO NOW</p><h3 style="font-size:30px;">Open it in Teams</h3><p>The cockpit as a Teams app, opening the demo from a PMI web server. Still browser-only and rules-only.</p><p style="color:var(--ink); font-weight:600;">Needs: Teams admin allows the app</p></div>
+<div class="card" style="border:2px solid var(--primary);"><p class="tag">2 · APPROVALS · PHASE 2–4</p><h3 style="font-size:30px;">Approve where you work</h3><p>Supplier emails, claims and orders arrive as Teams cards: Approve, Edit or Reject. Alerts for replies and new findings.</p><p style="color:var(--ink); font-weight:600;">Needs: live backend, Microsoft sign-in, a Teams bot reached through PMI’s DMZ</p></div>
+<div class="card"><p class="tag">3 · AGENT · PHASE 3+</p><h3 style="font-size:30px;">Ask in plain words</h3><p>“What is open with Alta?” Copilot or a Teams bot answers from live data and links to the right page.</p><p style="color:var(--ink); font-weight:600;">Needs: cockpit API reading live data</p></div>
+</div>
+<div class="notyet">
+<p class="tt">IN CHATS</p>
+<p>Cards show only a supplier, an amount and a link, never full contract prices, because Teams messages follow Microsoft 365 retention. The approval gate stays in the cockpit.</p>
+</div>
+<aside>Teams is where PMI’s buyers already spend their day, so bringing the cockpit there helps adoption more than another browser tab. Step one is possible today as a demo: a small Teams app opens the cockpit as a tab, served from a PMI web server; the package is rebuilt for PMI’s internal address, and until then it points at the AWS demo. It is still the browser-only, rules-only version, and PMI’s Teams admin must allow custom apps; it should not be rolled out to buyers before the live backend exists. Step two is the high-value one: the approvals the cockpit already requires, for supplier emails, claims and orders, arrive as Teams cards a named person can approve, edit or reject, with alerts for supplier replies and new leakage findings. It needs the live backend, Microsoft sign-in so Teams knows who clicked, and a bot registered by PMI’s IT team. The bot is the one part that must accept calls from outside: Microsoft’s bot service reaches it through an HTTPS endpoint published in PMI’s DMZ. Step three makes the cockpit a conversational agent through Microsoft Copilot Studio or a Teams bot that calls the cockpit’s API, answering from live data and linking back to the right page. Throughout, chat cards carry only what is needed, because Teams messages are kept under Microsoft 365 retention rules, and the approval gate itself stays in the cockpit. Microsoft components are to be confirmed with PMI’s IT team.</aside>
+</section>
