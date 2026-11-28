@@ -11,3 +11,4 @@ function.zip
 deploy/aws/index.html
 !demo/*.mp4
 ~$*
+!generic/*.mp4
