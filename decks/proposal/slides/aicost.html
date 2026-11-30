@@ -1,21 +1,21 @@
 <section id="aicost" class="tight">
 <div class="head">
 <p class="eyebrow">PROPOSAL · LIVE AT PMI</p>
-<h2>Keeping AI costs down</h2>
+<h2>Keeping the AI bill small</h2>
 </div>
-<p style="font-size:28px; line-height:1.4; color:var(--muted);">The AI is called only when rules and the cache cannot answer. None of this is a new agent: it is ordinary code around the existing ones.</p>
+<p style="font-size:28px; line-height:1.4; color:var(--muted);">The AI is called only when rules and the cache can’t answer. No new agents: just ordinary code around the existing ones.</p>
 <div style="display:grid; grid-template-columns:1fr 36px 1fr 36px 1fr 36px 1fr; align-items:stretch;">
 <div class="card" style="padding:24px; gap:10px;"><p class="tag">1 · RULES FIRST</p><p>Keyword rules, templates and code checks answer what they can</p><p style="color:var(--leaf); font-weight:600;">No AI tokens</p></div>
 <p style="align-self:center; text-align:center; font-size:32px; color:var(--primary);">→</p>
 <div class="card" style="padding:24px; gap:10px;"><p class="tag">2 · SHARED CACHE</p><p>Same input answered before? Reuse the stored answer, for everyone</p><p style="color:var(--leaf); font-weight:600;">No AI tokens</p></div>
 <p style="align-self:center; text-align:center; font-size:32px; color:var(--primary);">→</p>
-<div class="card" style="padding:24px; gap:10px; border:2px solid var(--primary);"><p class="tag">3 · CLAUDE OR GPT</p><p>Only now is the agent’s model called, on AWS or Azure; the repeated background comes from the prompt cache</p><p style="color:var(--primary); font-weight:600;">Cheaper repeat calls</p></div>
+<div class="card" style="padding:24px; gap:10px; border:2px solid var(--primary);"><p class="tag">3 · CLAUDE OR GPT</p><p>Only now is the model called, on AWS or Azure; the prompt cache supplies the repeated context</p><p style="color:var(--primary); font-weight:600;">Cheaper repeat calls</p></div>
 <p style="align-self:center; text-align:center; font-size:32px; color:var(--primary);">→</p>
-<div class="card" style="padding:24px; gap:10px;"><p class="tag">4 · CHECK AND SAVE</p><p>The answer is checked in code, used, then saved to the cache with an expiry</p><p style="color:var(--muted); font-weight:600;">Next time: step 2</p></div>
+<div class="card" style="padding:24px; gap:10px;"><p class="tag">4 · CHECK AND SAVE</p><p>The answer is checked in code, used, then cached with an expiry</p><p style="color:var(--muted); font-weight:600;">Next time: step 2</p></div>
 </div>
 <div class="notyet">
 <p class="tt">ALWAYS FRESH</p>
-<p>Offers, claim letters and supplier asks skip the cache. The cache lives on PMI’s servers, not on laptops, and is cleared when the price book or guide changes.</p>
+<p>Offers, claim letters and supplier asks never use the cache. It sits on PMI’s servers, not laptops, and clears when the price book or guide changes.</p>
 </div>
 <aside>Three measures keep the AI bill small without lowering quality. First, the cockpit already runs rules before AI: keyword rules, templates and code checks handle everything they can. Second, a shared answer cache in the backend reuses answers to repeated inputs, such as the category for a supplier and description seen before, or a how-to question already answered; one person’s AI call then saves tokens for everyone, and buyer corrections become rules, as Apply to all does today. Third, prompt caching, which Amazon Bedrock and Azure OpenAI both offer, makes the repeated background of each request, such as the user guide, the price book or the cost model, much cheaper to resend; that matters most for the assistant and the cost analyst. Negotiation offers, claim letters and supplier asks are never cached, because prices and context change. The cache sits on PMI’s servers rather than in browsers, so no confidential prices are stored on devices, and every answer expires. The savings are not yet measured: the demo ran on rules, so the first AI-on session will show which agents use the most tokens, and the cockpit’s AI cost meter will show the effect against the spending cap.</aside>
 </section>

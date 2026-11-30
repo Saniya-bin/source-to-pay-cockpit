@@ -1,22 +1,22 @@
 <section id="modelchoice" class="tight">
 <div class="head">
 <p class="eyebrow">PROPOSAL · LIVE AT PMI</p>
-<h2>Model choice: AWS and Azure behind one adapter</h2>
+<h2>Choosing the AI model: one adapter, two clouds</h2>
 </div>
 <table class="compact">
 <tr><th style="width:21%">AI behind the agents</th><th style="width:27%">What changes</th><th style="width:26%">In favour</th><th style="width:26%">Watch out for</th></tr>
-<tr><td><b>Claude on AWS Bedrock</b><br>provider 1</td><td>Nothing; adapter already written</td><td>Agents designed and tuned for it; reached privately from PMI’s servers</td><td>A private link to AWS; AWS terms to agree</td></tr>
-<tr><td><b>GPT on Azure OpenAI</b><br>provider 2</td><td>A second adapter; prompts tuned for GPT; every agent re-tested</td><td>PMI’s Microsoft agreement; Microsoft processes the data</td><td>Modified abuse monitoring to approve; quality to prove agent by agent</td></tr>
+<tr><td><b>Claude on AWS Bedrock</b><br>provider 1</td><td>Nothing; adapter already written</td><td>Agents built and tuned for it; reached privately from PMI’s servers</td><td>A private link to AWS; AWS terms to agree</td></tr>
+<tr><td><b>GPT on Azure OpenAI</b><br>provider 2</td><td>A second adapter; prompts tuned for GPT; every agent re-tested</td><td>PMI’s Microsoft agreement; Microsoft processes the data</td><td>Modified abuse monitoring to approve; quality to prove per agent</td></tr>
 <tr><td><b>Claude via Microsoft Foundry</b><br>alternative on Azure</td><td>The Claude adapter calls Azure instead of AWS</td><td>Same prompts; billed through Azure</td><td>Anthropic still processes the data; EU processing to confirm</td></tr>
-<tr><td><b>Open-weight model on PMI’s own servers</b></td><td>New adapter, prompts reworked, full re-test</td><td>Nothing leaves PMI’s premises</td><td>GPU servers and a team to run them; quality to prove agent by agent</td></tr>
+<tr><td><b>Open-weight model on PMI’s own servers</b></td><td>New adapter, prompts reworked, full re-test</td><td>Nothing leaves PMI’s premises</td><td>GPU servers and a team to run them; quality to prove per agent</td></tr>
 </table>
 <div class="notyet">
 <p class="tt" style="flex-shrink:0;">BOTH CLOUDS</p>
-<p>Each agent uses the model that tests best on its task. The other cloud is its standby, and the rules answer if both fail.</p>
+<p>Each agent runs on the model that tests best for its task. The other cloud stands by, and rules take over if both fail.</p>
 </div>
 <div class="notyet">
 <p class="tt" style="flex-shrink:0;">FRONT DOOR</p>
-<p>Whatever model answers, Microsoft 365 Copilot can be the way buyers reach the cockpit from Teams and Outlook, once it can read live data in phase 3. All Microsoft options are to be confirmed with PMI’s IT team.</p>
+<p>Whichever model answers, Microsoft 365 Copilot can bring buyers to the cockpit from Teams and Outlook once it reads live data in phase 3. Microsoft options to be confirmed with PMI’s IT team.</p>
 </div>
 <aside>The cockpit sends every AI call through one small adapter, so the model is a choice, not a rebuild. PMI will use two providers. Claude on Amazon Bedrock is provider one: the agents were designed and tuned for it, and its adapter is written. GPT models on Azure OpenAI are provider two, because PMI is a Microsoft enterprise customer: Microsoft processes the data under PMI’s existing agreement, and EU-only deployments are available. Azure needs a second adapter, prompts tuned for GPT and a re-test of every agent, about four to six person-weeks, and PMI should apply for modified abuse monitoring so Microsoft does not keep prompts for human review. A side-by-side test on the cockpit’s own tasks decides which model leads each agent; the other cloud stays on standby, and the rule-based fallbacks answer if both fail, so no single provider can stop the cockpit. Claude can also be bought through Microsoft Foundry, which keeps the same prompts and bills through Azure, but Anthropic still processes the data and EU processing must be confirmed. An open-weight model on PMI’s own GPU servers would keep everything inside, at the cost of hardware, a team to run it and a full re-test. Separately from the model, Microsoft 365 Copilot can become the front door: buyers ask in Teams or Outlook, and Copilot calls the cockpit as a connected agent. All Microsoft options are to be confirmed with PMI’s IT team: which services are licensed, which models are available, and in which regions.</aside>
 </section>

@@ -1,7 +1,7 @@
 <section id="livesystems" class="tight">
 <div class="head">
 <p class="eyebrow">PROPOSAL · LIVE AT PMI</p>
-<h2>The PMI systems the cockpit would connect to</h2>
+<h2>Which PMI systems the cockpit connects to</h2>
 </div>
 <table class="compact">
 <tr><th style="width:22%">Cockpit data today</th><th style="width:33%">PMI system of record</th><th style="width:22%">Direction</th><th style="width:23%">How often</th></tr>
@@ -12,11 +12,11 @@
 <tr><td>Deals</td><td>[PMI e-sourcing tool]</td><td>Read events, write outcome</td><td>On change; writes after approval</td></tr>
 <tr><td>Contract price book</td><td>[PMI contract repository]</td><td>Read, write agreed prices</td><td>Daily; writes after approval</td></tr>
 <tr><td>Receipts, stock, demand</td><td>[PMI ERP]; [PMI warehouse system] for stock</td><td>Read</td><td>Daily</td></tr>
-<tr><td>Use, scrap, rejected lots</td><td>[PMI MES] or historian, via the plant DMZ</td><td>Read only, never write</td><td>Daily</td></tr>
+<tr><td>Use, scrap, rejected lots</td><td>[PMI MES] or historian, via the plant DMZ</td><td>Read only</td><td>Daily</td></tr>
 <tr><td>Specs, quality problems</td><td>[PMI PLM]; [PMI quality system]</td><td>Read</td><td>Daily</td></tr>
 <tr><td>Commodity indices</td><td>Public indices and licensed market data for leaf, acetate tow, board, foil, copper, diesel</td><td>Read</td><td>Daily to monthly</td></tr>
 <tr><td>Workspace, activity log</td><td>Cockpit’s own database, on PMI’s servers</td><td>Read and write</td><td>Live</td></tr>
 </table>
-<p class="small">Coupa is named on PMI’s public supplier pages. Systems in brackets are to be confirmed with PMI procurement and IT. Plant systems such as MES are read only, through the plant network’s DMZ, following IEC 62443.</p>
+<p class="small">Coupa is named on PMI’s public supplier pages; systems in brackets are to be confirmed with procurement and IT. Plant systems such as MES stay read only, behind the plant DMZ (IEC 62443).</p>
 <aside>This is a proposed design, not how the cockpit works today. PMI’s public supplier pages send suppliers to the Coupa Supplier Portal for invoicing, under a “No PO, No Pay” rule, so Coupa is the anchor: purchase requests from the cockpit’s intake become Coupa requisitions and orders, and Leakage reads Coupa invoices. Payments and credit notes sit in PMI’s ERP, which is not named publicly. The spend cube, e-sourcing tool, contract repository and supplier risk tool are left as placeholders until PMI confirms them. The commodity list is the one the cockpit already models: flue-cured leaf, cellulose acetate tow, folding boxboard, aluminium foil, copper for heater electronics, and road diesel. Every write back waits for a person to approve it. MES, product data, quality and warehouse systems are read only: they give the price forecast actual material use, should-cost real yield and scrap rates, Leakage the supplier lots rejected for quality, and buying decisions the current stock. MES is reached only through the plant network’s DMZ or its data historian, never directly, following the IEC 62443 standard for industrial networks, and the cockpit never writes to the shop floor.</aside>
 </section>

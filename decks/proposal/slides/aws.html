@@ -1,15 +1,15 @@
 <section id="aws" class="tight">
 <div class="head">
 <p class="eyebrow">PROPOSAL · LIVE AT PMI</p>
-<h2>Running it on PMI’s own servers</h2>
+<h2>Moving the cockpit onto PMI’s servers</h2>
 </div>
 <table class="compact">
 <tr><th style="width:17%">Part</th><th style="width:31%">Today, on claude.ai</th><th style="width:52%">On PMI’s premises</th></tr>
 <tr><td>Hosting</td><td>One HTML file, a Claude artifact</td><td>PMI web servers, such as NGINX or IIS, behind PMI’s load balancer</td></tr>
 <tr><td>Shared data</td><td>claude.ai database, live updates</td><td>PostgreSQL or PMI’s standard database; live updates over WebSockets</td></tr>
 <tr><td>Backend</td><td>None</td><td>Containers or virtual machines: roles, approval gate, audit log</td></tr>
-<tr><td>Sign-in</td><td>Shared demo accounts admin and owner</td><td>PMI’s single sign-on, with roles from the directory</td></tr>
-<tr><td>Integration</td><td>None</td><td>PMI’s integration platform or scheduled jobs; a queue holds each write-back until approved</td></tr>
+<tr><td>Sign-in</td><td>Two shared demo accounts</td><td>PMI’s single sign-on, with roles from the directory</td></tr>
+<tr><td>Integration</td><td>None</td><td>PMI’s integration platform; a queue holds every write-back until approved</td></tr>
 <tr><td>Keys and logs</td><td>None</td><td>PMI’s secrets vault, monitoring and security log</td></tr>
 <tr><td>AI</td><td>Claude, through the artifact</td><td><b>The one part outside:</b> Claude on AWS Bedrock and GPT on Azure OpenAI, in PMI’s own accounts, each over a private link</td></tr>
 </table>
@@ -21,7 +21,7 @@
 </div>
 <div class="notyet">
 <p class="tt" style="flex-shrink:0;">QUICK DEMO</p>
-<p>The same HTML file can run on any PMI web server today, in browser-only mode: no shared data, and rules instead of AI.</p>
+<p>Any PMI web server can run the same HTML file today, browser-only: no shared data, rules instead of AI.</p>
 </div>
 <aside>PMI wants every server on its own premises, and this maps each part of today’s cockpit to PMI’s data centre. The app stays an Angular front end; three small adapters swap claude.ai’s database, AI and viewer profile for PMI’s database, an AI adapter in the backend and PMI’s single sign-on, so the pages need no rewrite. The one part that does not run on PMI’s servers is the AI model: Claude cannot be installed on a customer’s own hardware, and the cockpit uses cloud models. So AI requests leave PMI only over private network links to two providers in PMI’s own accounts: Claude on Amazon Bedrock at AWS, and GPT models on Azure OpenAI at Microsoft. Each agent uses the model that tests best on its task, with the other cloud as its standby and the rule-based fallbacks last. Requests carry only the fields a task needs, with contacts masked, and the answer cache stays on PMI’s servers. Coupa, market data and news feeds are reached outbound, as other PMI systems reach them today. The four cards switch on the AI links. First, turn on Claude in Bedrock and a GPT deployment in Azure OpenAI, in PMI’s chosen regions; Bedrock is set to store no prompts, and PMI applies to Microsoft for modified abuse monitoring so Azure does not keep prompts for human review. Second, connect the data centre to private endpoints: AWS Direct Connect or a site-to-site VPN for Bedrock, and ExpressRoute or a VPN for Azure. Third, the backend signs in without stored keys: short-lived AWS credentials through IAM Roles Anywhere, using a certificate from PMI’s own certificate authority, and Microsoft Entra ID for Azure. Fourth, the backend’s AI adapter routes each agent to its main model, falls back to the standby and then to rules, and budget alerts on both clouds warn before spend passes the agreed limit. Until the links are approved, the cockpit runs on its rule-based fallbacks. Product choices such as NGINX, IIS or PostgreSQL follow PMI’s IT standards.</aside>
 </section>

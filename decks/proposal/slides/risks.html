@@ -1,19 +1,19 @@
 <section id="risks" class="tight">
 <div class="head">
 <p class="eyebrow">PROPOSAL · LIVE AT PMI</p>
-<h2>Risks and mitigations</h2>
+<h2>What could go wrong, and how we prevent it</h2>
 </div>
 <table class="compact">
 <tr><th style="width:25%">Risk</th><th style="width:15%">Likelihood · impact</th><th style="width:44%">Mitigation</th><th style="width:16%">Owner</th></tr>
 <tr><td>Wrong AI output reaches a supplier or system</td><td>Medium · High</td><td>Approval gate on every write; code checks each answer; intake limits on automatic orders</td><td>Cockpit owner</td></tr>
 <tr><td>Model quality differs between AWS and Azure</td><td>Medium · Medium</td><td>Side-by-side test per agent; code checks every answer; standby model, then rules</td><td>Cockpit owner</td></tr>
 <tr><td>Spend and supplier data don’t reconcile</td><td>High · Medium</td><td>Phase 2 gate: totals must match PMI’s spend reports; supplier merge rules reviewed before go-live</td><td>Procurement analytics</td></tr>
-<tr><td>System access, APIs or the cloud links arrive late</td><td>High · High</td><td>Agree owners and access in phase 1; read-only first; agree Coupa and ERP access with Finance early; order both cloud links in phase 1</td><td>Integration lead</td></tr>
+<tr><td>System access, APIs or the cloud links arrive late</td><td>High · High</td><td>Agree owners, access and Coupa and ERP rights with Finance in phase 1; read-only first; order both cloud links early</td><td>Integration lead</td></tr>
 <tr><td>Confidential prices or personal data exposed</td><td>Low · High</td><td>Single sign-on with MFA, least privilege, masking before AI, AI provider agreement</td><td>Security, data protection</td></tr>
 <tr><td>Buyers don’t adopt it</td><td>Medium · Medium</td><td>Start with Spend and Tail spend on real data; in-app guidance; training per role</td><td>Change lead</td></tr>
 <tr><td>Savings reported too high</td><td>Medium · Medium</td><td>Count only agreed prices and booked credit notes; Finance checks a sample each quarter</td><td>Finance controller</td></tr>
 <tr><td>Intake clashes with PMI’s Coupa ordering process</td><td>Medium · Medium</td><td>Requests become Coupa requisitions; one intake route per category, agreed in phase 1</td><td>Programme lead</td></tr>
 </table>
-<p class="small">Initial ratings for the steering group to review.</p>
+<p class="small">Initial ratings, for the steering group to review.</p>
 <aside>Two risks are rated high likelihood. Data that doesn’t reconcile and late system access are the usual reasons projects like this slip, so both are handled at the start: access is agreed in phase one and the phase two gate will not pass until spend totals match PMI’s spend reports. The highest-impact risk, a wrong AI output reaching a supplier or a system of record, is held back by the rule the cockpit already follows: nothing is sent or written without a named person approving it. Savings are counted the way the cockpit counts them today, only once a price is agreed or a credit note is booked, so reported value stays defensible. In-app guidance should use whatever digital adoption tool PMI already runs, if any. A smaller risk not on the slide is AI cost growing with use; the spending cap and per-action token measure on the cost slide cover it.</aside>
 </section>

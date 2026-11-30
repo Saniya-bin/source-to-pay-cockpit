@@ -1,12 +1,12 @@
 <section id="forecastdata" class="tight">
 <div class="head">
 <p class="eyebrow">PROPOSAL · LIVE AT PMI</p>
-<h2>Forecast data: PMI’s own prices first, then indices</h2>
+<h2>Where the forecast data comes from</h2>
 </div>
-<p class="small">In this order: 1 · PMI’s invoice and contract prices, and the index each contract’s price clause names · 2 · free public indices · 3 · licensed data where it changes decisions</p>
+<p class="small">Order of use: 1 · PMI’s own invoice and contract prices, plus the index each contract names · 2 · free public indices · 3 · licensed data, only where it changes a decision</p>
 <table class="compact">
 <tr><th style="width:20%">Material</th><th style="width:44%">Free source</th><th style="width:36%">Licensed source</th></tr>
-<tr><td>Flue-cured leaf</td><td>TIMB sales prices (Zimbabwe), in season; World Bank tobacco price, monthly</td><td>Little exists: PMI’s own leaf purchases lead</td></tr>
+<tr><td>Flue-cured leaf</td><td>TIMB sales prices (Zimbabwe), in season; World Bank tobacco price, monthly</td><td>Little available; PMI’s own leaf purchases lead</td></tr>
 <tr><td>Folding boxboard</td><td>Eurostat producer prices, paper and paper products, monthly</td><td>Fastmarkets pulp (FOEX) and board (RISI)</td></tr>
 <tr><td>Cellulose acetate tow</td><td>No public index</td><td>ICIS or S&amp;P Global (acetyls); Fastmarkets (dissolving pulp)</td></tr>
 <tr><td>Aluminium foil</td><td>World Bank or IMF aluminium price, monthly</td><td>LME prices plus Fastmarkets regional premium</td></tr>
@@ -16,7 +16,7 @@
 </table>
 <div class="notyet">
 <p class="tt" style="flex-shrink:0;">BEFORE USE</p>
-<p>Check that each licence allows storing the data in the cockpit, showing it to every user and sending it to an AI model. Phase 3 starts with PMI’s own prices and the free sources; licensed feeds PMI already pays for come next.</p>
+<p>Confirm each licence allows storing the data, showing it to all users and sending it to an AI model. Phase 3 starts with PMI’s own prices and free sources; feeds PMI already licenses come next.</p>
 </div>
 <aside>Forecasts should start from PMI’s own invoice and contract prices. Each contract’s price-adjustment clause names the index its price follows, so forecasting that index ties the forecast to what PMI will actually pay. Free public sources are enough for a first live version: TIMB sales statistics for flue-cured leaf during Zimbabwe’s selling season, the World Bank’s monthly tobacco, aluminium and copper prices, Eurostat producer prices for paper and paper products, the EU Weekly Oil Bulletin and the US EIA for diesel, and ECB exchange rates. Licensed sources add precision where it changes decisions: LME prices and the Fastmarkets regional premium for metals, Fastmarkets for pulp and board, ICIS or S&amp;P Global for the acetyls behind acetate tow, Platts or Argus for diesel. The main price drivers are pulp for board; acetic anhydride and dissolving pulp for tow, through the supplier’s price formula; metal price, premium and conversion cost for foil; the futures curve for copper; and Brent crude for diesel. A scheduled job pulls each source at its own rhythm, daily to monthly, and each new value triggers a new forecast; forecasts stay monthly. Before using any licensed data, check that the licence allows storing it in the cockpit, showing it to every user and sending it to an AI model. Report appendix A.9 has the full table.</aside>
 </section>
