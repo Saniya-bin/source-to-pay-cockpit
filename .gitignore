@@ -9,6 +9,6 @@ dist/
 cockpit-site.zip
 function.zip
 deploy/aws/index.html
-!demo/*.mp4
+!PMI ONLY/*.mp4
 ~$*
 !generic/*.mp4

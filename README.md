@@ -11,10 +11,9 @@ AI agents for procurement on one shared spend base: a working prototype on ficti
 | `deploy/onprem-kit/` | Kit for PMI's own servers: demo site with local fonts, NGINX and IIS settings, a container, and the Teams app builder (see its README) |
 | `decks/user-guide/` | User guide deck, 21 slides: slide HTML with speaker notes, and the screenshots |
 | `decks/proposal/` | Deployment proposal deck, 23 slides |
-| `decks/*.pdf`, `decks/user-guide/*.pdf` | The user guide and the deployment proposal as PDF |
-| `report/` | The report *Source-to-Pay Cockpit: AI in PMI Procurement*, as PDF and Word |
-| `demo/` | The demo film as MP4, with voice and music (about 100 MB) |
-| `video/` | Demo film narration (transcript and subtitles) and the film's scene source |
+| `PMI ONLY/` | Everything finished that names PMI: the report *Source-to-Pay Cockpit: AI in PMI Procurement* (PDF and Word), the user guide and deployment proposal PDFs, the demo film MP4 with voice and music (about 100 MB), and the film's transcript and subtitles |
+| `video/` | The demo film's scene source |
+| `generic/` | The same report, user guide and demo film without any company name, with IMD as the byline |
 | `earlier-prototypes/` | Two early explorations: an Angular source-to-pay navigator and a React prototype |
 
 ## Run the cockpit
